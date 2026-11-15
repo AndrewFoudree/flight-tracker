@@ -124,3 +124,17 @@ observed_at,route_id,status,quotes,note
 2026-11-08T18:16:53Z,dsm-sju-apr-may-thursdays,ok,518,
 2026-11-08T18:16:53Z,ord-sju-jan-sat-thu,ok,518,
 2026-11-08T18:16:53Z,msp-sju-jan-sat-thu,ok,518,
+2026-11-15T19:17:28Z,dsm-stt-mar-sat-thu,ok,434,
+2026-11-15T19:17:28Z,dsm-sju-mar-sat-thu,ok,434,
+2026-11-15T19:17:28Z,dsm-stt-mar-thu-tue,ok,434,
+2026-11-15T19:17:28Z,dsm-sju-mar-thu-tue,ok,434,
+2026-11-15T19:17:28Z,dsm-stt-mar-sat-sat,ok,434,
+2026-11-15T19:17:28Z,dsm-sju-mar-sat-sat,ok,434,
+2026-11-15T19:17:28Z,dsm-stt-jan-sat-thu,ok,434,
+2026-11-15T19:17:28Z,dsm-sju-jan-sat-thu,no_data,0,no source returned a whole-party quote
+2026-11-15T19:17:28Z,dsm-stt-jan-thursdays,ok,434,
+2026-11-15T19:17:28Z,dsm-sju-jan-thursdays,ok,434,
+2026-11-15T19:17:28Z,dsm-stt-apr-may-thursdays,no_data,0,no source returned a whole-party quote
+2026-11-15T19:17:28Z,dsm-sju-apr-may-thursdays,ok,434,
+2026-11-15T19:17:28Z,ord-sju-jan-sat-thu,ok,434,
+2026-11-15T19:17:28Z,msp-sju-jan-sat-thu,ok,434,
