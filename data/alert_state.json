@@ -31,13 +31,13 @@
   },
   "dsm-stt-jan-sat-thu": {
     "cooldown_days": 7,
-    "last_alerted_at": "2026-10-04T17:23:14Z",
-    "last_alerted_price": 2956.0
+    "last_alerted_at": "2026-11-22T20:13:39Z",
+    "last_alerted_price": 2524.0
   },
   "dsm-stt-jan-thursdays": {
     "cooldown_days": 7,
-    "last_alerted_at": "2026-08-31T20:36:43Z",
-    "last_alerted_price": 2955.0
+    "last_alerted_at": "2026-11-22T20:13:39Z",
+    "last_alerted_price": 2524.0
   },
   "msp-sju-jan-sat-thu": {
     "cooldown_days": 7,
@@ -46,7 +46,7 @@
   },
   "ord-sju-jan-sat-thu": {
     "cooldown_days": 7,
-    "last_alerted_at": "2026-11-15T19:17:28Z",
-    "last_alerted_price": 1309.0
+    "last_alerted_at": "2026-11-22T20:13:39Z",
+    "last_alerted_price": 1291.0
   }
 }
