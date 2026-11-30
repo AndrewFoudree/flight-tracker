@@ -1,0 +1,35 @@
+name: Deploy Pages, with one retry
+description: >
+  actions/deploy-pages, tried a second time after a pause when the first attempt
+  fails. Every workflow that publishes the dashboard deploys through this, so the
+  retry lives in one place and cannot drift between them.
+
+outputs:
+  page_url:
+    description: URL of the deployed site
+    value: ${{ steps.first.outputs.page_url || steps.retry.outputs.page_url }}
+
+runs:
+  using: composite
+  steps:
+    # The deploy looks up the artifact that upload-pages-artifact finished about
+    # half a second earlier, and now and then GitHub has not listed it yet:
+    # 'No artifacts named "github-pages" were found'. That failed the 2026-11-22
+    # weekly run and kept that week's prices off the page until the next Sunday.
+    # The artifact is there moments later, so asking again inside this job is
+    # the fix. Re-running the failed job is not: the re-run uploads a second
+    # artifact and then fails on 'Multiple artifacts named "github-pages"'.
+    - id: first
+      name: Deploy
+      uses: actions/deploy-pages@v4
+      continue-on-error: true
+
+    - name: Wait before trying again
+      if: steps.first.outcome == 'failure'
+      shell: bash
+      run: sleep 30
+
+    - id: retry
+      name: Deploy (second try)
+      if: steps.first.outcome == 'failure'
+      uses: actions/deploy-pages@v4

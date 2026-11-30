@@ -8,6 +8,7 @@ on:
       # check-prices.yml deploys those itself. This covers human edits.
       - "dashboard/**"
       - ".github/workflows/publish-dashboard.yml"
+      - ".github/actions/deploy-pages-with-retry/**"
   workflow_dispatch:
 
 permissions:
@@ -38,4 +39,4 @@ jobs:
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: ./.github/actions/deploy-pages-with-retry   # why: see the action
