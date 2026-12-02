@@ -7,6 +7,7 @@ persist state.
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 
 import pytest
 import yaml
@@ -60,6 +61,11 @@ def workspace(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "config").mkdir()
     raw = json.loads(json.dumps(BASE_CONFIG))
+    # Relative to the real clock: flown departures are skipped, so a fixed date
+    # would quietly turn every test here into a no-search run once it passed.
+    depart = utcnow().date() + timedelta(days=100)
+    raw["routes"][0]["depart"] = depart.isoformat()
+    raw["routes"][0]["return"] = (depart + timedelta(days=7)).isoformat()
     (tmp_path / "config/routes.yaml").write_text(yaml.safe_dump(raw), encoding="utf-8")
     monkeypatch.setattr(main, "build_fetchers", lambda config, names: {"serpapi": StubFetcher(config)})
     # Budget asks the provider first; keep tests on the local ledger and offline.
@@ -142,3 +148,36 @@ def test_price_above_threshold_stores_but_stays_quiet(workspace, monkeypatch):
     assert run() == 0
     assert len(storage.read_history(storage.PRICES_PATH)) == 2
     assert load_state() == {}
+
+
+def test_a_flown_route_is_kept_on_the_dashboard_but_not_searched(workspace, monkeypatch):
+    """After the departure day: no search, no NA row, no failure, and routes.json
+    still lists the route (flagged) so its chart and history stay visible."""
+    depart = yaml.safe_load((workspace / "config/routes.yaml").read_text())["routes"][0]["depart"]
+    after = datetime.combine(
+        datetime.fromisoformat(str(depart)).date() + timedelta(days=1), datetime.min.time(), timezone.utc
+    )
+    monkeypatch.setattr(main, "utcnow", lambda: after)
+    assert run() == 0
+    assert storage.read_history(storage.PRICES_PATH) == []
+    assert storage.searches_used("serpapi", after) == 0
+    assert not storage.RUNS_PATH.exists() or "dsm-mco-spring" not in storage.RUNS_PATH.read_text()
+    meta = json.loads(storage.ROUTES_META_PATH.read_text(encoding="utf-8"))
+    assert [(r["id"], r["flown"]) for r in meta] == [("dsm-mco-spring", True)]
+
+
+def test_an_archived_route_is_not_searched(workspace):
+    path = workspace / "config/routes.yaml"
+    raw = yaml.safe_load(path.read_text())
+    raw["routes"][0]["archived"] = True
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    assert run() == 0
+    assert storage.read_history(storage.PRICES_PATH) == []
+    meta = json.loads(storage.ROUTES_META_PATH.read_text(encoding="utf-8"))
+    assert meta[0]["flown"] is True
+
+
+def test_an_upcoming_route_is_flagged_as_not_flown(workspace):
+    assert run() == 0
+    meta = json.loads(storage.ROUTES_META_PATH.read_text(encoding="utf-8"))
+    assert meta[0]["flown"] is False

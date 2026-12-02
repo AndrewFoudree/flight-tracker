@@ -62,6 +62,21 @@ Adding a route is a config change, never a code change. Two shapes are supported
 Everything under `defaults` (`passengers`, `currency`, `cabin`, `sources`,
 `window_step_days`) can be overridden per route.
 
+### When a trip has flown
+
+Leave it in `routes.yaml`. A departure on or before the day of a run is no
+longer searched, so a route retires date by date as its window passes and
+stops costing anything once the last one has gone. It is not deleted from
+anything: its rows stay in `prices.csv`, and `routes.json` keeps listing it
+with `"flown": true`, so the dashboard keeps its chart (moved below the trips
+still to come, tagged *flown*, never outlined green) for comparing against the
+same trip a year later. A flown route records no NA rows and fires no alerts.
+
+To retire a route before its dates pass, set `archived: true` on it. That has
+the same effect. Deleting the route instead would keep its rows in
+`prices.csv` but drop its chart from the dashboard, because the dashboard
+draws only the routes `routes.json` lists.
+
 The config is validated with Pydantic on load and unknown keys are rejected, so a
 typo in an airport code or a misspelled option fails loudly before any API call is
 spent. `python -m src.main --dry-run` is the cheapest way to check a change.
@@ -633,7 +648,8 @@ Two smaller files sit alongside it:
   flags a fare as `Basic?` on that basis and shows the raw text on hover, because
   it is an inference and should be checkable.
 - `data/routes.json` - current route metadata, rewritten each run so the dashboard
-  can read `prices.csv` without a build step.
+  can read `prices.csv` without a build step. Flown and archived routes stay in
+  it, flagged `"flown": true` (see *When a trip has flown*).
 - `data/manual_prices.csv` - fares looked up by hand on Google Flights and
   transcribed from screenshots that do not make a full reading of any route.
   Same columns as `prices.csv`, `source` set to `manual`, and nothing reads it

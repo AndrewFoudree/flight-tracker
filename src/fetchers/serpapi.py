@@ -49,7 +49,7 @@ class SerpApiFetcher(Fetcher):
         if not self.api_key:
             raise FetcherError("SERPAPI_KEY is not set")
         quotes: list[Quote] = []
-        for depart, return_date in self.config.search_dates_for(route):
+        for depart, return_date in self.dates(route):
             payload = self._call(route, passengers, depart, return_date)
             quotes.extend(self._parse(payload, route, passengers, depart, return_date))
         return quotes

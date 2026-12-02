@@ -16,19 +16,29 @@ that belongs to the weekly runs between now and the renewal.
 
 from __future__ import annotations
 
+from datetime import date
+
 from .config import Config
 from .fetchers.account import searches_left
+from .models import utcnow
 
 
-def per_run_cost(config: Config) -> int:
-    """What one scheduled run of the live config spends on SerpAPI."""
+def per_run_cost(config: Config, today: date | None = None) -> int:
+    """What one scheduled run of the live config spends on SerpAPI.
+
+    Flown departures and archived routes cost nothing, so the figure falls as
+    the season passes.
+    """
+    today = today or utcnow().date()
     return sum(
-        len(config.search_dates_for(route)) * (2 if route.compare_split_booking else 1)
+        len(config.searchable_dates_for(route, today)) * (2 if route.compare_split_booking else 1)
         for route in config.routes
     )
 
 
-def affordable(config: Config, needed: int, reserve_runs: int) -> tuple[bool, str]:
+def affordable(
+    config: Config, needed: int, reserve_runs: int, today: date | None = None
+) -> tuple[bool, str]:
     """Whether this sweep can run without starving the scheduled runs.
 
     The plan balance is the provider's, not the local ledger's, because the
@@ -42,7 +52,7 @@ def affordable(config: Config, needed: int, reserve_runs: int) -> tuple[bool, st
             "could not read the plan balance from SerpAPI, so the cost to the "
             "scheduled runs is unknown. Re-run when the account endpoint answers."
         )
-    protected = per_run_cost(config) * reserve_runs + config.budget.reserve
+    protected = per_run_cost(config, today) * reserve_runs + config.budget.reserve
     spare = left - protected
     detail = (
         f"{left} searches left, {protected} protected "

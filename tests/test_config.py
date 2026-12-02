@@ -237,3 +237,33 @@ def test_without_birthdates_the_configured_counts_are_used_silently():
     config = make_config()
     assert config.passengers_for(config.routes[0]).infants == 1
     assert config.infant_notes(config.routes[0]) == []
+
+
+def test_searchable_dates_drop_departures_on_or_before_today():
+    config = make_window_config()
+    route = config.route_by_id("dsm-den-flex")
+    every = config.search_dates_for(route)
+    left = config.searchable_dates_for(route, date(2027, 6, 15))
+    assert left and all(depart > date(2027, 6, 15) for depart, _ in left)
+    assert set(left) < set(every)
+    # History is still read against every itinerary the route ever covered.
+    assert config.search_dates_for(route) == every
+    assert not config.is_flown(route, date(2027, 6, 15))
+    assert config.is_flown(route, date(2027, 6, 30))
+
+
+def test_a_fixed_date_route_is_flown_from_its_departure_day():
+    config = make_config()
+    route = config.routes[0]                       # departs 2027-03-14
+    assert config.searchable_dates_for(route, date(2027, 3, 13)) == [(date(2027, 3, 14), date(2027, 3, 21))]
+    assert config.searchable_dates_for(route, date(2027, 3, 14)) == []
+
+
+def test_an_archived_route_has_nothing_to_search_but_keeps_its_dates():
+    raw = json.loads(json.dumps(BASE_CONFIG))
+    raw["routes"][0]["archived"] = True
+    config = Config.model_validate(raw)
+    route = config.routes[0]
+    assert config.searchable_dates_for(route, date(2026, 1, 1)) == []
+    assert config.is_flown(route, date(2026, 1, 1))
+    assert config.search_dates_for(route) == [(date(2027, 3, 14), date(2027, 3, 21))]

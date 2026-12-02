@@ -237,6 +237,12 @@ class Route(_Strict):
     sources: list[str] | None = Field(default=None, min_length=1)
     window_step_days: int | None = Field(default=None, ge=1, le=365)
     infant_fare_pct: float | None = Field(default=None, ge=0, le=100)
+    # Retire a route without losing it. An archived route is never searched,
+    # but it stays in routes.json so the dashboard keeps its chart and history.
+    # Deleting a route from this file hides its chart (prices.csv keeps the
+    # rows either way), so archive instead. Departures already in the past are
+    # skipped automatically; this flag is for retiring a route early.
+    archived: bool = False
 
     model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
 
@@ -370,7 +376,23 @@ class Config(_Strict):
         return list(route.sources or self.defaults.sources)
 
     def search_dates_for(self, route: Route) -> list[tuple[date, date | None]]:
+        """Every itinerary the route covers, flown or not: what history is read against."""
         return route.search_dates(self.defaults.window_step_days)
+
+    def searchable_dates_for(self, route: Route, today: date) -> list[tuple[date, date | None]]:
+        """The itineraries still worth a search: not archived, departing after today.
+
+        A departure on or before today has flown (or is too late to book), so a
+        search would spend the SerpAPI allowance on a fare nobody can buy. Its
+        rows stay in prices.csv; only the searching stops.
+        """
+        if route.archived:
+            return []
+        return [(d, r) for d, r in self.search_dates_for(route) if d > today]
+
+    def is_flown(self, route: Route, today: date) -> bool:
+        """True once nothing is left to search: archived, or every departure past."""
+        return not self.searchable_dates_for(route, today)
 
     def route_by_id(self, route_id: str) -> Route:
         for route in self.routes:

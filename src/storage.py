@@ -13,7 +13,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from .models import Passengers, Quote
+from .models import Passengers, Quote, utcnow
 
 PRICES_PATH = Path("data/prices.csv")
 USAGE_PATH = Path("data/usage.csv")
@@ -215,12 +215,14 @@ def searches_used(source: str, month: datetime, path: Path = USAGE_PATH) -> int:
     return total
 
 
-def write_route_metadata(config, path: Path = ROUTES_META_PATH) -> None:
+def write_route_metadata(config, path: Path = ROUTES_META_PATH, today=None) -> None:
     """Publish what the dashboard needs to read prices.csv without a build step.
 
     Metadata, not history: it describes the current config and is rewritten each
-    run, unlike prices.csv which is only ever appended to.
+    run, unlike prices.csv which is only ever appended to. Flown and archived
+    routes stay in it (flagged), so their charts outlive their search dates.
     """
+    today = today or utcnow().date()
     payload = []
     for route in config.routes:
         passengers = config.passengers_for(route)
@@ -245,6 +247,9 @@ def write_route_metadata(config, path: Path = ROUTES_META_PATH) -> None:
                 ),
                 "currency": config.currency_for(route),
                 "seats": passengers.seated,
+                # true once nothing is left to search: archived, or every
+                # departure on or before the day this file was written.
+                "flown": config.is_flown(route, today),
                 "depart": route.depart.isoformat() if route.depart else None,
                 "return": route.return_.isoformat() if route.return_ else None,
                 "window": (

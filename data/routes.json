@@ -8,6 +8,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": "2027-03-13",
     "return": "2027-03-18",
     "window": null
@@ -21,6 +22,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": "2027-03-13",
     "return": "2027-03-18",
     "window": null
@@ -34,6 +36,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": "2027-03-11",
     "return": "2027-03-16",
     "window": null
@@ -47,6 +50,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": "2027-03-11",
     "return": "2027-03-16",
     "window": null
@@ -60,6 +64,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": "2027-03-13",
     "return": "2027-03-20",
     "window": null
@@ -73,6 +78,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": "2027-03-13",
     "return": "2027-03-20",
     "window": null
@@ -86,6 +92,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {
@@ -103,6 +110,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {
@@ -120,6 +128,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {
@@ -137,6 +146,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {
@@ -154,6 +164,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {
@@ -171,6 +182,7 @@
     "origin_cost": null,
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {
@@ -192,6 +204,7 @@
     },
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {
@@ -213,6 +226,7 @@
     },
     "currency": "USD",
     "seats": 6,
+    "flown": false,
     "depart": null,
     "return": null,
     "window": {

@@ -7,9 +7,10 @@ file plus a line in the registry, never a change to main.py.
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from datetime import date
 
 from ..config import Config, Route
-from ..models import Passengers, Quote
+from ..models import Passengers, Quote, utcnow
 
 
 class FetcherError(RuntimeError):
@@ -22,6 +23,9 @@ class Fetcher(ABC):
     def __init__(self, config: Config) -> None:
         self.config = config
         self._searches = 0
+        # The day departures are judged against. main.run pins it to the run's
+        # own clock; left unset it falls back to the current UTC date.
+        self.today: date | None = None
 
     @abstractmethod
     def search(self, route: Route, passengers: Passengers) -> list[Quote]:
@@ -31,9 +35,13 @@ class Fetcher(ABC):
     def searches_consumed(self) -> int:
         ...
 
+    def dates(self, route: Route) -> list[tuple[date, date | None]]:
+        """The (depart, return) pairs to search: past departures are left out."""
+        return self.config.searchable_dates_for(route, self.today or utcnow().date())
+
     def estimate_searches(self, route: Route) -> int:
         """Searches this route will cost, so the budget guard can decide up front."""
-        return len(self.config.search_dates_for(route))
+        return len(self.dates(route))
 
     # Helpers shared by concrete fetchers.
 

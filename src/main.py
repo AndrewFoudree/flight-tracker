@@ -87,7 +87,7 @@ def _prices_passengers(fetcher: Fetcher) -> bool:
 
 
 def collect(
-    config: Config, budget: Budget, routes: list[Route]
+    config: Config, budget: Budget, routes: list[Route], today=None
 ) -> tuple[list[Quote], dict[str, dict[str, int]], set[str]]:
     """Fan out across every configured source.
 
@@ -102,6 +102,7 @@ def collect(
         passengers = config.passengers_for(route)
         fetchers = build_fetchers(config, config.sources_for(route))
         for source, fetcher in fetchers.items():
+            fetcher.today = today
             searches = [(passengers, "party")]
             # Fare buckets: a seven-seat search only returns fares with seven
             # seats in one bucket. A single-adult probe exposes the cheap seats.
@@ -207,9 +208,20 @@ def run(args: argparse.Namespace) -> int:
     if not routes:
         log.error("no route matched %s", args.route)
         return 2
+    # A route whose departures have all flown (or that is archived) is kept for
+    # the dashboard but not searched, recorded or alerted on: an NA row would
+    # read as a failed run, and an alert on a trip that left helps nobody.
+    today = now.date()
+    flown = [r for r in routes if config.is_flown(r, today)]
+    for route in flown:
+        log.info(
+            "%s: %s, not searched (history kept)",
+            route.id, "archived" if route.archived else "every departure has flown",
+        )
+    routes = [r for r in routes if r not in flown]
 
     prices_path = Path(args.prices)
-    write_route_metadata(config)          # keeps the dashboard build-step free
+    write_route_metadata(config, today=today)   # keeps the dashboard build-step free
     history: list[PriceRow] = read_history(prices_path)
     log.info("loaded %s historical rows from %s", len(history), prices_path)
 
@@ -224,7 +236,7 @@ def run(args: argparse.Namespace) -> int:
     if args.dry_run:
         log.info("dry run: no API calls, analysing stored history only")
     else:
-        quotes, usage, starved = collect(config, budget, routes)
+        quotes, usage, starved = collect(config, budget, routes, today)
         origins = {r.id: r.origin for r in config.routes}
         destinations = {r.id: r.destination for r in config.routes}
         written = append_quotes(quotes, origins, destinations, prices_path)
@@ -304,7 +316,7 @@ def run(args: argparse.Namespace) -> int:
     alerting.save_state(state)
     log.info("done: %s quotes this run, %s alert(s)", len(quotes), alerts_fired)
 
-    if not args.dry_run and not quotes:
+    if not args.dry_run and routes and not quotes:
         # Silence is the dangerous failure: the dashboard flatlines and looks
         # like stable prices. Going red gets GitHub to email it, with no extra
         # credentials needed. But a spent budget is a state we chose, not a

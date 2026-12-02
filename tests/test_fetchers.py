@@ -248,3 +248,13 @@ def test_serpapi_says_nothing_rather_than_nothing_known():
         config.routes[0], Passengers(3, 3, 1)
     )
     assert quotes[0].fare_notes is None
+
+
+def test_serpapi_skips_departures_that_have_flown():
+    config = make_window_config()
+    route = config.route_by_id("dsm-den-flex")
+    fetcher = SerpApiFetcher(config, api_key="k", session=FakeSession({}))
+    fetcher.today = date(2026, 12, 1)
+    assert fetcher.estimate_searches(route) == len(config.search_dates_for(route))
+    fetcher.today = date(2027, 6, 30)
+    assert fetcher.estimate_searches(route) == 0

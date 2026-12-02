@@ -45,6 +45,7 @@ def test_the_sweep_costs_one_search_per_sampled_date():
     fetcher = SerpApiFetcher(
         config, api_key="k", session=FakeSession(load_fixture("serpapi_dsm_mco.json"))
     )
+    fetcher.today = date(2026, 9, 1)            # before the first sampled departure
     fetcher.search(route, Passengers(3, 3, 1))
     assert fetcher.searches_consumed() == expected
 

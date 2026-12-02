@@ -476,7 +476,8 @@ function renderGroup(container, routes, rows, runs, manual) {
     const priced = dailyMinimum(partyRows(rows, route));
     const naDays = naDaysFor(runs, route.id);
     const qualifying = latestQualifying(rows, route);
-    const beats = qualifying !== null && qualifying <= route.threshold_usd;
+    // A trip that has flown cannot be booked, so it never lights up green.
+    const beats = !route.flown && qualifying !== null && qualifying <= route.threshold_usd;
     return { route, priced, naDays, series: mergeSeries(priced, naDays), qualifying, beats };
   });
   const withData = tracks.filter((t) => t.priced.length);
@@ -490,7 +491,7 @@ function renderGroup(container, routes, rows, runs, manual) {
     div.className = `series${t.beats ? " beats" : ""}`;
     div.innerHTML = `<h3>${patternLabel(t.route)}${
         t.beats ? ' <span class="under-tag">under the bar</span>' : ""
-      }</h3>
+      }${t.route.flown ? ' <span class="flown-tag">flown</span>' : ""}</h3>
       ${t.priced.length
         ? `<div class="chart"><canvas data-route="${esc(t.route.id)}"></canvas></div>`
         : `<p class="note">No whole-party observations recorded yet.</p>`}`;
@@ -527,13 +528,16 @@ function renderGroup(container, routes, rows, runs, manual) {
   const beats = winners.length > 0;
   if (beats) card.classList.add("beats");
   const best = beats ? winners.reduce((a, b) => (b.qualifying < a.qualifying ? b : a)) : null;
+  const allFlown = routes.every((r) => r.flown);
+  if (allFlown) card.classList.add("flown");
 
   card.innerHTML = `
     <header>
       <h2>${lead.origin} &rarr; ${lead.destination}
         <small>${groupWindow(routes)} &middot; ${party}</small></h2>
       <div class="stats">
-        ${statBlock("Latest", money(latest, lead.currency), beats ? "under" : "over")}
+        ${statBlock(allFlown ? "Last reading" : "Latest", money(latest, lead.currency),
+          allFlown ? undefined : beats ? "under" : "over")}
         ${statBlock("Cheapest seen", money(cheapest, lead.currency))}
         ${statBlock("30-day average", money(average, lead.currency))}
         ${statBlock("Threshold", money(lead.threshold_usd, lead.currency))}
@@ -544,6 +548,10 @@ function renderGroup(container, routes, rows, runs, manual) {
           tracks.length > 1 ? ` on ${winners.map((t) => patternLabel(t.route)).join(" and ")}` : ""
         } &mdash; ${money(best.route.threshold_usd - best.qualifying, lead.currency)}
          below the ${money(best.route.threshold_usd, lead.currency)} bar.</p>`
+      : ""}
+    ${allFlown
+      ? `<p class="note">Every departure on this card has flown, so it is no longer
+         searched. Its history stays here for comparing against next year.</p>`
       : ""}
     ${originCostLine(lead, lead.currency, latest)}
     ${basisLine(lead)}
@@ -905,7 +913,11 @@ async function main() {
     const last = rows[rows.length - 1].observed_at;
     subtitle.textContent =
       `${routes.length} route(s) · ${rows.length} observations · last checked ${last}`;
-    groupRoutes(routes).forEach((group) => renderGroup(container, group, rows, runs, manual));
+    // Trips still to come first; fully flown ones keep their cards below them.
+    const groups = groupRoutes(routes);
+    const done = (g) => g.every((r) => r.flown);
+    [...groups.filter((g) => !done(g)), ...groups.filter(done)]
+      .forEach((group) => renderGroup(container, group, rows, runs, manual));
     renderBaseline(container, baseline, rows);
     renderCoverage(container, probe);
   } catch (error) {

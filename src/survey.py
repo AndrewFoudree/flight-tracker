@@ -97,7 +97,7 @@ def run(args: argparse.Namespace) -> int:
     )
     route = config.routes[0]
     passengers = config.passengers_for(route)
-    pairs = config.search_dates_for(route)
+    pairs = config.searchable_dates_for(route, utcnow().date())
 
     log.info(
         "surveying %s-%s, %s departures every %s days, %s adults %s children %s infant(s)",
