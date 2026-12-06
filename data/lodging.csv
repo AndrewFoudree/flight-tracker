@@ -1,0 +1,51 @@
+observed_at,trip,checkin,checkout,source,listing_id,url,total_usd,bedrooms,area,town,beach,rating5,reviews,tracked,notes
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5330533,https://www.vrbo.com/5330533,1502,3,Mainland,Bradenton,6.2 mi from Cortez,,0,no,"New listing, no reviews yet"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5587553,https://www.vrbo.com/5587553,1559,3,Mainland,Palmetto,7.2 mi from Cortez,4.9,39,yes,Condo
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,11888577ha,https://www.vrbo.com/11888577ha,1619,3,Mainland,Bradenton,4 mi from Cortez,4.9,9,yes,"Pet-friendly, near IMG"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1207549145797757539,https://www.airbnb.com/rooms/1207549145797757539,1784,3,Mainland,Sarasota,Check map,4.92,78,no,"Heated pool, game room. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5545630,https://www.vrbo.com/5545630,1844,3,Mainland,Bradenton,3.9 mi from Cortez,,0,no,"New listing, lakefront"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,4538239,https://www.vrbo.com/4538239,1878,3,Mainland,Bradenton,4.1 mi from Cortez,5.0,5,no,
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,2191985,https://www.vrbo.com/2191985,1989,3,Mainland,Bradenton,11.4 mi from Cortez,4.8,80,no,Condo
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1581847211263358269,https://www.airbnb.com/rooms/1581847211263358269,1997,3,Mainland,Bradenton,Short drive,5.0,20,no,"Heated pool, hot tub. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,3509798,https://www.vrbo.com/3509798,2010,4,Mainland,Bradenton,2.7 mi from Cortez,4.9,46,yes,Kid and pet friendly
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,4559780,https://www.vrbo.com/4559780,2061,3,Mainland,Bradenton,7 mi from Cortez,4.9,17,no,
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,2783934,https://www.vrbo.com/2783934,2119,4,Mainland,Bradenton,11 mi from Cortez,5.0,44,no,"Waterfront, pool"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1356168517686707366,https://www.airbnb.com/rooms/1356168517686707366,2133,5,Mainland,Bradenton,Minutes to the island,4.9,69,yes,Sleeps 8
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5379700,https://www.vrbo.com/5379700,2173,3,Mainland,Bradenton,4.8 mi from Cortez,5.0,5,no,
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5059884,https://www.vrbo.com/5059884,2258,4,Mainland,Bradenton,6.5 mi from Cortez,5.0,5,no,Private pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,944142989482963953,https://www.airbnb.com/rooms/944142989482963953,2356,3,Mainland,Bradenton,Short drive,5.0,78,yes,
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1675712008761345679,https://www.airbnb.com/rooms/1675712008761345679,2443,4,Mainland,Bradenton,Short drive,5.0,6,no,Private hot tub
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1082602792222579551,https://www.airbnb.com/rooms/1082602792222579551,2471,4,Mainland,Bradenton,Short drive,4.98,57,yes,
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,904062311124015356,https://www.airbnb.com/rooms/904062311124015356,2510,3,Mainland,Bradenton,Minutes to the island,5.0,90,yes,"Hot tub, sleeps 9, near IMG"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1570142003213414001,https://www.airbnb.com/rooms/1570142003213414001,2600,3,Mainland,Bradenton,Short drive,4.97,38,no,"Heated pool. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1405417819465146922,https://www.airbnb.com/rooms/1405417819465146922,2737,4,Mainland,Bradenton,Short drive,4.97,68,no,"Pool, putting green. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1380548444963575278,https://www.airbnb.com/rooms/1380548444963575278,2777,3,Mainland,Bradenton,Short drive,5.0,16,no,"Heated pool. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1350977318090539441,https://www.airbnb.com/rooms/1350977318090539441,2865,3,Mainland,Bradenton,Short drive,4.94,54,no,"Heated pool. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,639259221035689504,https://www.airbnb.com/rooms/639259221035689504,2902,3,Mainland,Sarasota,Check map,5.0,105,no,Heated pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1610903507367263117,https://www.airbnb.com/rooms/1610903507367263117,2980,3,Mainland,Bradenton,Short drive,5.0,48,no,"Pool. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1519813918591738470,https://www.airbnb.com/rooms/1519813918591738470,3006,3,Mainland,Sarasota,Check map,5.0,16,no,Heated pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,50245220,https://www.airbnb.com/rooms/50245220,3070,3,Mainland,Bradenton,Short drive,4.94,254,no,"1940s bungalow with pool. From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,763893830771879778,https://www.airbnb.com/rooms/763893830771879778,3090,4,Mainland,Bradenton,Short drive,4.8,56,no,Saltwater pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1279259439152937840,https://www.airbnb.com/rooms/1279259439152937840,3374,3,Mainland,Bradenton,Short drive,4.93,137,no,"From the earlier scan, recheck"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,26670235,https://www.airbnb.com/rooms/26670235,3512,3,Mainland,Bradenton,Short drive,4.96,133,no,Heated pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1376367576650117352,https://www.airbnb.com/rooms/1376367576650117352,3560,3,Mainland,Bradenton,Short drive,4.94,85,no,Heated pool and spa
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1171015206379565456,https://www.airbnb.com/rooms/1171015206379565456,3615,4,Mainland,Bradenton,Short drive,5.0,31,no,Heated pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,978146541131165335,https://www.airbnb.com/rooms/978146541131165335,3844,3,Mainland,Bradenton,Short drive,5.0,88,no,Heated pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,4631719ha,https://www.vrbo.com/4631719ha,4046,4,Island,Anna Maria Island,3 min walk,4.8,94,yes,Pet-friendly
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1377722391196087881,https://www.airbnb.com/rooms/1377722391196087881,4089,3,Island,Holmes Beach,2 min walk,5.0,10,yes,Cheapest well-rated island house on Airbnb
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1487020565072853573,https://www.airbnb.com/rooms/1487020565072853573,4141,3,Island,Holmes Beach,1 block,4.93,15,yes,
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1669032224156090070,https://www.airbnb.com/rooms/1669032224156090070,4315,3,Island,Holmes Beach,Walkable,5.0,7,no,
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,4375059,https://www.vrbo.com/4375059,4380,3,Island,Anna Maria Island,1 min walk,4.5,26,no,Lower rating
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,982493523509037399,https://www.airbnb.com/rooms/982493523509037399,4459,3,Island,Bradenton Beach,Short walk,4.91,65,no,On Sarasota Bay
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vacasa,122783,https://www.vacasa.com/unit/122783,4703,3,Mainland,Bradenton,Short drive,4.9,10,no,Local manager (Vacasa)
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5030623,https://www.vrbo.com/5030623,4707,4,Island,Anna Maria Island,5 min walk,4.9,129,yes,"Dock of the Bay, upper unit"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5030624,https://www.vrbo.com/5030624,4707,3,Island,Anna Maria Island,5 min walk,4.9,118,yes,"Dock of the Bay, lower unit"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1763192045779771448,https://www.airbnb.com/rooms/1763192045779771448,4848,3,Island,Holmes Beach,90 sec walk,,0,no,"New. Same home on VRBO (5488472) at $4,854"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1555432628559646279,https://www.airbnb.com/rooms/1555432628559646279,4956,3,Island,Holmes Beach,1-2 blocks,5.0,26,no,Private heated pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1485187133285916135,https://www.airbnb.com/rooms/1485187133285916135,5125,3,Island,Holmes Beach,2 min walk,4.88,25,no,Near Manatee Beach
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,26389467,https://www.airbnb.com/rooms/26389467,5136,3,Island,Holmes Beach,Walkable,4.89,18,no,Private pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1581976609910888466,https://www.airbnb.com/rooms/1581976609910888466,5226,4,Island,Holmes Beach,Walkable,5.0,18,no,Renovated cottage
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,3384087,https://www.vrbo.com/3384087,5603,4,Island,Anna Maria Island,3 min walk,4.8,20,no,Pool and spa
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,3847437,https://www.vrbo.com/3847437,5777,3,Island,Anna Maria,1 min walk,5.0,21,no,"Bean Point, north end"
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,3199368,https://www.vrbo.com/3199368,5857,3,Island,Anna Maria Island,5 min walk,4.8,67,no,Heated pool
+2026-12-06T06:15:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,1191812,https://www.vrbo.com/1191812,5978,4,Island,Anna Maria Island,3 min walk,5.0,133,no,Areca Cove

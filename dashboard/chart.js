@@ -872,6 +872,142 @@ function renderCoverage(container, probe) {
   container.appendChild(card);
 }
 
+/* Lodging tab. data/lodging.csv is an append-only log of hand readings, one
+   row per listing per check, like prices.csv for fares. The table shows each
+   listing's latest reading, and the change since its first one, so a weekly
+   recheck only appends rows. A blank total_usd in a later reading means the
+   listing was no longer bookable for those dates. Optional like the other hand
+   panels: without the file the tab says so and the flights view is untouched. */
+const TRIP_LABELS = { "spring-break-ami": "Spring break · Anna Maria Island area" };
+
+function usd(n) {
+  return "$" + Math.round(n).toLocaleString("en-US");
+}
+
+function nightsBetween(a, b) {
+  return Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+}
+
+function latestByListing(rows) {
+  const byId = new Map();
+  for (const r of rows) {
+    const key = `${r.source}:${r.listing_id}`;
+    const seen = byId.get(key) || { first: null, latest: null };
+    if (!seen.first && r.total_usd) seen.first = r;
+    if (!seen.latest || r.observed_at >= seen.latest.observed_at) seen.latest = r;
+    byId.set(key, seen);
+  }
+  return [...byId.values()];
+}
+
+function renderLodgingTrip(container, trip, rows) {
+  const listings = latestByListing(rows);
+  const open = listings.filter((l) => l.latest.total_usd);
+  const gone = listings.filter((l) => !l.latest.total_usd);
+  open.sort((a, b) => Number(a.latest.total_usd) - Number(b.latest.total_usd));
+  const first = rows[0];
+  const nights = nightsBetween(first.checkin, first.checkout);
+  const last = rows.reduce((m, r) => (r.observed_at > m ? r.observed_at : m), "");
+  const cheapest = (pred) => {
+    const hit = open.find((l) => pred(l.latest));
+    return hit ? usd(Number(hit.latest.total_usd)) : "–";
+  };
+
+  const row = (l, i) => {
+    const r = l.latest;
+    const total = Number(r.total_usd);
+    const base = l.first ? Number(l.first.total_usd) : total;
+    const delta = total - base;
+    const change = delta === 0 ? "–"
+      : `<span class="${delta < 0 ? "down" : "over"}">${delta < 0 ? "−" : "+"}${usd(Math.abs(delta))}</span>`;
+    const rating = r.rating5 ? Number(r.rating5).toFixed(2) : "new";
+    return `<tr class="${r.tracked === "yes" ? "tracked" : ""}" data-area="${esc(r.area)}"
+        data-tracked="${esc(r.tracked)}">
+      <td>${i + 1}</td>
+      <td>${usd(total)}</td>
+      <td>${usd(total / nights)}</td>
+      <td class="${delta < 0 ? "down" : ""}">${change}</td>
+      <td>${esc(r.bedrooms)}</td>
+      <td class="left">${esc(r.area)}</td>
+      <td class="left">${esc(r.town)}</td>
+      <td class="left">${esc(r.beach)}</td>
+      <td>${rating}</td>
+      <td>${esc(r.reviews)}</td>
+      <td class="left"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source)}</a></td>
+      <td class="left">${esc(r.notes)}</td>
+    </tr>`;
+  };
+
+  const card = document.createElement("section");
+  card.className = "route lodging";
+  card.innerHTML = `
+    <header><h2>${esc(TRIP_LABELS[trip] || trip)}
+      <small>${fmtDay(first.checkin)} – ${fmtDay(first.checkout)} · ${nights} nights</small></h2>
+      <div class="stats">
+        ${statBlock("Homes", String(open.length))}
+        ${statBlock("Cheapest", cheapest(() => true))}
+        ${statBlock("Cheapest on island", cheapest((r) => r.area === "Island"))}
+      </div>
+    </header>
+    <p class="note" style="margin-top:0">Last checked ${esc(last.slice(0, 10))}. Sorted by
+      total for the stay. &#9733; marks the homes rechecked every week; Change is
+      against each home's first reading.</p>
+    <div class="filters">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="Island" aria-pressed="false">Island</button>
+      <button data-f="Mainland" aria-pressed="false">Mainland</button>
+      <button data-f="tracked" aria-pressed="false">Tracked</button>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr>
+        <th>#</th><th>Total</th><th>Per night</th><th>Change</th><th>Beds</th>
+        <th class="left">Area</th><th class="left">Town</th><th class="left">Beach</th>
+        <th>Rating</th><th>Reviews</th><th class="left">Listing</th><th class="left">Notes</th>
+      </tr></thead>
+      <tbody>${open.map(row).join("")}</tbody>
+    </table></div>
+    ${gone.length ? `<p class="note">No longer available for these dates: ${gone
+      .map((l) => `<a href="${esc(l.latest.url)}" target="_blank" rel="noopener">${esc(
+        l.latest.town)} (${esc(l.latest.source)})</a>`).join(", ")}.</p>` : ""}`;
+  card.querySelectorAll(".filters button").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const f = btn.dataset.f;
+      card.querySelectorAll(".filters button").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === btn)));
+      card.querySelectorAll("tbody tr").forEach((tr) => {
+        tr.hidden = !(f === "all" || tr.dataset.area === f ||
+          (f === "tracked" && tr.dataset.tracked === "yes"));
+      });
+    }));
+  container.appendChild(card);
+}
+
+async function lodging() {
+  const container = document.getElementById("lodging");
+  let rows = [];
+  try {
+    rows = parseCsv(await firstThatLoads("lodging.csv"));
+  } catch (_) { /* no lodging readings yet */ }
+  if (!rows.length) {
+    container.innerHTML = `<div class="empty">No rental readings recorded yet.</div>`;
+    return;
+  }
+  container.innerHTML = "";
+  const trips = [...new Set(rows.map((r) => r.trip))];
+  trips.forEach((t) => renderLodgingTrip(container, t, rows.filter((r) => r.trip === t)));
+}
+
+function showView() {
+  const view = location.hash === "#lodging" ? "lodging" : "flights";
+  for (const name of ["flights", "lodging"]) {
+    document.getElementById(`view-${name}`).hidden = name !== view;
+    document.getElementById(`tab-${name}`).setAttribute("aria-selected", String(name === view));
+  }
+}
+
+window.addEventListener("hashchange", showView);
+showView();
+
 async function main() {
   const container = document.getElementById("routes");
   const subtitle = document.getElementById("subtitle");
@@ -927,3 +1063,4 @@ async function main() {
 }
 
 main();
+lodging();

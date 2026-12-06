@@ -26,8 +26,8 @@ sed -i "s|src=\"chart.js\"|src=\"chart.js?v=${sha}\"|" _site/index.html
 cp data/prices.csv data/routes.json _site/data/
 
 # Optional, and separate so a missing one never masks a missing price file.
-# runs.csv does not exist until the first run records an outcome, and the two
-# hand-run panels not until someone runs them.
-for optional in runs.csv source_probe.json fare_baseline.json manual_prices.csv; do
+# runs.csv does not exist until the first run records an outcome, and the
+# hand-run panels (lodging.csv included) not until someone runs them.
+for optional in runs.csv source_probe.json fare_baseline.json manual_prices.csv lodging.csv; do
   cp "data/${optional}" _site/data/ 2>/dev/null || true
 done

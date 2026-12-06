@@ -165,6 +165,23 @@
                      border-radius: 12px; padding: 1.5rem; color: var(--muted); }
     .error { border-color: var(--warn); color: var(--warn); }
     code { background: rgba(127,127,127,.15); padding: .1em .35em; border-radius: 4px; }
+    /* Two views of one trip: what getting there costs, and where to stay. A
+       hash (#lodging) picks the view, so a link can open straight onto it. */
+    .tabs { display: flex; gap: .4rem; margin: 0 0 1.5rem; border-bottom: 1px solid var(--line); }
+    .tabs a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .9rem;
+              padding: .5rem .9rem; border: 1px solid transparent; border-bottom: 0;
+              border-radius: 8px 8px 0 0; margin-bottom: -1px; }
+    .tabs a[aria-selected="true"] { color: var(--text); background: var(--panel);
+                                    border-color: var(--line); }
+    [hidden] { display: none !important; }
+    .lodging td.left, .lodging th.left { text-align: left; }
+    .lodging td a { color: var(--accent); }
+    .lodging tbody tr.tracked td:first-child::after { content: " \2605"; color: var(--good); }
+    .lodging .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+    .lodging .filters button { background: transparent; color: var(--muted);
+                               border: 1px solid var(--line); border-radius: 999px;
+                               padding: .2rem .75rem; font: inherit; font-size: .8rem; cursor: pointer; }
+    .lodging .filters button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
     footer { color: var(--muted); font-size: .8rem; margin-top: 2rem; }
   </style>
 </head>
@@ -172,11 +189,25 @@
   <main>
     <h1>Flight price tracker</h1>
     <p class="sub" id="subtitle">Loading history&hellip;</p>
-    <div id="routes"></div>
-    <footer>
-      Prices are whole-party totals unless noted. Every point is the cheapest quote
-      observed that day. Fares move; verify on the airline site before booking.
-    </footer>
+    <nav class="tabs" role="tablist">
+      <a href="#flights" role="tab" id="tab-flights" aria-selected="true">Flights</a>
+      <a href="#lodging" role="tab" id="tab-lodging" aria-selected="false">Lodging</a>
+    </nav>
+    <section id="view-flights" role="tabpanel" aria-labelledby="tab-flights">
+      <div id="routes"></div>
+      <footer>
+        Prices are whole-party totals unless noted. Every point is the cheapest quote
+        observed that day. Fares move; verify on the airline site before booking.
+      </footer>
+    </section>
+    <section id="view-lodging" role="tabpanel" aria-labelledby="tab-lodging" hidden>
+      <div id="lodging"><div class="empty">Loading rentals&hellip;</div></div>
+      <footer>
+        Rental totals are for the whole stay with the site's fees included; taxes may
+        be added at checkout. Prices are hand readings and move; verify on the
+        listing before booking.
+      </footer>
+    </section>
   </main>
   <script src="chart.js"></script>
 </body>
