@@ -61,3 +61,15 @@ observed_at,trip,checkin,checkout,source,listing_id,url,total_usd,bedrooms,area,
 2026-12-07T00:50:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,4631719ha,https://www.vrbo.com/4631719ha,3956,4,Island,Anna Maria Island,3 min walk,4.8,94,yes,Pet-friendly
 2026-12-07T00:50:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5030623,https://www.vrbo.com/5030623,4638,4,Island,Anna Maria Island,5 min walk,4.9,129,yes,"Dock of the Bay, upper unit"
 2026-12-07T00:50:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5030624,https://www.vrbo.com/5030624,4638,3,Island,Anna Maria Island,5 min walk,4.9,118,yes,"Dock of the Bay, lower unit"
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1356168517686707366,https://www.airbnb.com/rooms/1356168517686707366,,5,Mainland,Bradenton,Minutes to the island,4.9,69,yes,No longer available for these dates
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,944142989482963953,https://www.airbnb.com/rooms/944142989482963953,2006,3,Mainland,Bradenton,Short drive,5.0,78,yes,
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1082602792222579551,https://www.airbnb.com/rooms/1082602792222579551,,4,Mainland,Bradenton,Short drive,4.98,57,yes,No longer available for these dates
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,904062311124015356,https://www.airbnb.com/rooms/904062311124015356,2510,3,Mainland,Bradenton,Minutes to the island,5.0,90,yes,"Hot tub, sleeps 9, near IMG"
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1377722391196087881,https://www.airbnb.com/rooms/1377722391196087881,4497,3,Island,Holmes Beach,2 min walk,5.0,10,yes,Cheapest well-rated island house on Airbnb
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,airbnb,1487020565072853573,https://www.airbnb.com/rooms/1487020565072853573,4141,3,Island,Holmes Beach,1 block,4.93,15,yes,
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5587553,https://www.vrbo.com/5587553,,3,Mainland,Palmetto,7.2 mi from Cortez,4.9,39,yes,No longer available for these dates
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,11888577ha,https://www.vrbo.com/11888577ha,1628,3,Mainland,Bradenton,4 mi from Cortez,4.9,9,yes,"Pet-friendly, near IMG"
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,3509798,https://www.vrbo.com/3509798,,4,Mainland,Bradenton,2.7 mi from Cortez,4.9,46,yes,No longer available for these dates
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,4631719ha,https://www.vrbo.com/4631719ha,,4,Island,Anna Maria Island,3 min walk,4.8,94,yes,No longer available for these dates
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5030623,https://www.vrbo.com/5030623,,4,Island,Anna Maria Island,5 min walk,4.9,129,yes,No longer available for these dates
+2026-12-21T00:55:00Z,spring-break-ami,2027-03-13,2027-03-20,vrbo,5030624,https://www.vrbo.com/5030624,4548,3,Island,Anna Maria Island,5 min walk,4.9,118,yes,"Dock of the Bay, lower unit"
